@@ -1,0 +1,16 @@
+Program 12:
+Title of program: To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+1. Check hardware support
+Enable Intel VT-x or AMD-V in the BIOS/UEFI settings of the host computer, so that VirtualBox can run 64-bit guests.
+2. Create the VM
+In Oracle VirtualBox click New, name it Ubuntu-Lab, select Ubuntu (64-bit), allocate 4 GB RAM and 20 GB disk, and install Ubuntu from the ISO (same steps as Program 1(a)).
+3. Create a file in the guest
+Inside the VM open a terminal and run: touch snapshot_test.txt
+4. Take a snapshot
+In VirtualBox select the VM, then Machine > Take Snapshot (or the snapshot button) and name it Before-change.
+5. Change the guest
+Inside the VM run: rm snapshot_test.txt and mkdir NewFolder. Verify with ls.
+6. Restore the snapshot
+Power off the VM, open Snapshots, select Before-change and click Restore. Start the VM and run ls again: snapshot_test.txt is back and NewFolder is gone.
+7. Clone the VM
+Machine > Clone creates an independent copy of the VM, which is useful for testing.
