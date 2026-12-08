@@ -1,0 +1,37 @@
+Program 5:
+Title of program: Write programs to create and manage processes using system calls such as fork(), exec(), and wait(). Study parent-child relationships and process lifecycle behaviour in Linux.
+1. touch fork_demo.c
+Creates an empty C source file; open it with nano fork_demo.c and type the program below.
+2. gcc fork_demo.c -o fork_demo
+Compiles the program and names the executable fork_demo.
+3. ./fork_demo
+Runs the program. Both the parent and the child print their PIDs.
+4. ps -ef | grep fork_demo
+Shows the running processes (run this while the program is sleeping or paused, if you add a sleep call).
+Output:
+[Paste screenshot of the terminal output here]
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid = fork();              /* create child process */
+    if (pid < 0) {
+        perror("fork failed");
+        exit(1);
+    } else if (pid == 0) {           /* child: fork returns 0 */
+        printf("Child: PID=%d, Parent PID=%d\n", getpid(), getppid());
+        execlp("ls", "ls", "-l", NULL);  /* replace child with ls */
+        perror("exec failed");
+        exit(1);
+    } else {                         /* parent: fork returns child PID */
+        int status;
+        printf("Parent: PID=%d, Child PID=%d\n", getpid(), pid);
+        wait(&status);               /* wait for child to finish */
+        printf("Parent: child exited with status %d\n", WEXITSTATUS(status));
+    }
+    return 0;
+}
+
+Observation: fork() returns 0 in the child and the child's PID in the parent. exec() replaces the child's program with ls, and wait() makes the parent wait until the child terminates, which completes the process lifecycle.
