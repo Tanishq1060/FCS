@@ -1,0 +1,22 @@
+Program 11:
+Title of program: To create and configure a cloud-based virtual machine and perform basic Linux operations on the virtual machine.
+1. Create the VM
+In the cloud console open Virtual Machines (Azure) or EC2 > Launch instance (AWS). Choose Ubuntu LTS image, a small free-tier size (B1s or t2.micro), and 30 GB storage.
+2. Create key pair / SSH
+Create and download a key pair (e.g. lab-key.pem). On Azure, choose SSH public key authentication and download the private key.
+3. Network security
+Allow inbound SSH (port 22) only from "My IP" in the security group or network security group.
+4. Launch and note IP
+Start the VM and note its Public IP address.
+5. chmod 400 lab-key.pem
+Restricts the key file permissions so that SSH accepts it.
+6. ssh -i lab-key.pem ubuntu@<public-ip>
+Connects to the VM (the username is ubuntu on AWS and azureuser on Azure).
+7. uname -a  |  lsb_release -a
+Shows the kernel and the Ubuntu release of the VM.
+8. df -h  |  free -h  |  nproc
+Shows disk space, memory and number of CPU cores.
+9. sudo apt update && sudo apt upgrade -y
+Updates the package list and installed packages on the VM.
+10. exit
+Closes the SSH session. Stop or terminate the VM afterwards to avoid charges.
