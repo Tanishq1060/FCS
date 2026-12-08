@@ -1,0 +1,43 @@
+Program 6:
+Title of program: Implement Linux memory management commands: Overview, free, vmstat, Memory Allocation System Calls (malloc, sbrk). Analyse how memory is allocated and utilized by running processes.
+1. free -m
+Shows total, used, free, shared, buffer/cache and available memory in megabytes.
+2. vmstat 1 5
+Reports virtual memory, CPU and I/O statistics every 1 second for 5 samples. Key columns: free and buff/cache (memory), si and so (swap in/out), r and b (processes waiting or blocked).
+3. gcc mem_demo.c -o mem_demo
+Compiles the malloc program shown below.
+4. ./mem_demo
+Runs the program. Press Enter to touch the allocated memory, then check the change with free -m in a second terminal.
+5. gcc sbrk_demo.c -o sbrk_demo && ./sbrk_demo
+Shows how sbrk() moves the program break, which is the end of the process data segment.
+/* mem_demo.c : malloc() reserves memory; memset() actually uses it */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    size_t size = 50 * 1024 * 1024;     /* 50 MB */
+    char *p = malloc(size);
+    if (!p) { perror("malloc"); return 1; }
+    printf("Allocated 50 MB at %p. Press Enter...\n", (void *)p);
+    getchar();
+    memset(p, 1, size);                 /* touch every page */
+    printf("Memory used. Check with free -m. Press Enter to free.\n");
+    getchar();
+    free(p);
+    return 0;
+}
+
+/* sbrk_demo.c : grows the data segment by one page */
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    void *before = sbrk(0);
+    sbrk(4096);
+    void *after = sbrk(0);
+    printf("Break before: %p\nBreak after : %p\nGrowth: %ld bytes\n",
+           before, after, (long)((char *)after - (char *)before));
+    return 0;
+}
+
