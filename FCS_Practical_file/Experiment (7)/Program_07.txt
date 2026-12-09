@@ -1,0 +1,50 @@
+Name: Tanishq Jaswal
+Roll No: 2610991060
+
+Program 7
+============================================================
+
+Description of Experiment:
+
+Program 7:
+Title of program: To understand the basic concepts of version control and perform
+fundamental Git operations such as repository creation, staging, committing, and
+viewing commit history.
+1. git --version
+Confirms that Git is installed.
+
+2. git config --global user.name "Your Name"
+Sets the author name recorded in each commit.
+
+3. git config --global user.email "you@example.com"
+Sets the author e-mail recorded in each commit.
+
+4. mkdir LabGit && cd LabGit
+Creates and enters the project folder.
+
+5. git init
+Creates an empty repository (a hidden .git folder) in the current directory.
+
+6. echo "Hello Git" > notes.txt
+Creates a file with some text.
+
+7. git status
+Shows the files that are untracked (not yet staged).
+
+8. git add notes.txt
+Stages the file, i.e. moves it to the staging area.
+
+9. git commit -m "First commit: add notes"
+Saves the staged changes as a commit with a message.
+
+10. echo "Second line" >> notes.txt
+Modifies the tracked file.
+
+11. git diff
+Shows the unstaged changes made since the last commit.
+
+12. git add . && git commit -m "Update notes"
+Stages and commits the new change.
+
+13. git log --oneline --graph
+Displays           the      commit      history       in      a       compact       form.

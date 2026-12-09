@@ -1,0 +1,45 @@
+Name: Tanishq Jaswal
+Roll No: 2610991060
+
+Program 8
+============================================================
+
+Description of Experiment:
+
+Program 8:
+Title of program: To learn and execute basic Linux command-line operations for
+file management, directory navigation, file viewing, and obtaining command help
+through the terminal.
+1. man ls
+Opens the full manual page of ls (press q to exit).
+
+2. ls --help | head -n 10
+Displays the first ten lines of the built-in help for ls.
+
+3. man -k copy
+Searches the manual pages for commands related to the keyword "copy" (same as
+apropos copy).
+
+4. touch demo.txt
+Creates an empty file named demo.txt.
+
+5. echo "Line 1" > demo.txt
+Writes text into the file, replacing any earlier content.
+
+6. echo "Line 2" >> demo.txt
+Appends a line to the end of the file.
+
+7. cat demo.txt
+Displays the whole file.
+
+8. head -n 1 demo.txt
+Displays only the first line.
+
+9. tail -n 1 demo.txt
+Displays only the last line. tail -f follows a file that is growing.
+
+10. wc -l demo.txt
+Counts the number of lines in the file.
+
+11. less demo.txt
+Views the file page by page; q quits.

@@ -1,0 +1,29 @@
+Name: Tanishq Jaswal
+Roll No: 2610991060
+
+Program 9
+============================================================
+
+Description of Experiment:
+
+Program 9:
+Title of program: To create and manage a GitHub repository and synchronize
+local and remote repositories using basic Git commands.
+1. (on github.com)
+Sign in, click New repository, name it LabRepo, keep it empty (do not add a
+README) and click Create repository.
+
+2. git branch -M main
+Renames the current branch to main.
+3. git push -u origin main
+Uploads the local commits to GitHub and sets the upstream branch.
+4. git remote -v
+Lists the remote URLs configured for this repository.
+5. (edit a file on github.com and commit)
+Makes a change directly in the browser so that the remote is ahead of the local copy.
+6. git pull origin main
+Downloads and merges the remote changes into the local repository.
+7. git clone https://github.com/<username>/LabRepo.git ~/LabClone
+Creates a complete copy of the remote repository in a new folder.
+8. git status
+Confirms that the local copy is up to date with the remote.

@@ -1,0 +1,35 @@
+Name: Tanishq Jaswal
+Roll No: 2610991060
+
+Program 3
+============================================================
+
+Description of Experiment:
+
+Program 3:
+Title of program: Execute Directory-oriented commands: cd, pwd, mkdir, rmdir
+and their options
+1. pwd
+Displays the absolute path of the current working directory.
+
+2. mkdir -v Project
+Creates a directory. -v prints a message for every directory created.
+
+3. mkdir -p Project/Src/Obj
+Creates nested directories in one command. -p also creates missing parent directories.
+
+4. cd Project/Src
+Changes into the nested directory; cd .. returns to the parent.
+
+5. pwd -P
+Prints the physical path with symbolic links resolved (pwd -L prints the logical path).
+
+6. rmdir Obj
+Removes an empty directory. Running it on a non-empty directory gives the error
+"Directory not empty".
+
+7. rmdir -p Src/Obj
+Removes the directory and its parent directories if they become empty.
+
+8. ls -R
+Used to verify the directory tree after each step.
